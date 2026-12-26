@@ -14,7 +14,8 @@ const LIMIT = 10;
 
 export async function POST(req: Request) {
   try {
-    const { restaurant, description, details, image, language} = await req.json();
+    const { restaurant, description, details, image, language } =
+      await req.json();
     const ip = req.headers.get("x-forwarded-for")?.split(",")[0] || "unknown";
     const today = new Date().toISOString().split("T")[0];
 
@@ -37,7 +38,10 @@ export async function POST(req: Request) {
     const newCount = data ? data.count + 1 : 1;
     const remaining = Math.max(0, LIMIT - newCount);
 
-    const userContent: any[] = [
+    const userContent: (
+      | { type: "text"; text: string }
+      | { type: "image_url"; image_url: { url: string } }
+    )[] = [
       {
         type: "text",
         text: createMarketingPrompt(restaurant, description, details, language),
@@ -52,9 +56,9 @@ export async function POST(req: Request) {
         },
       });
     }
- 
-   console.log("Has image:", !!image);
-   console.log("Image start:", image?.substring(0, 50));
+
+    console.log("Has image:", !!image);
+    console.log("Image start:", image?.substring(0, 50));
 
     const completion = await openai.chat.completions.create({
       model: "gpt-4.1-mini",
@@ -87,7 +91,7 @@ export async function POST(req: Request) {
     ]);
 
     if (data) {
-        await supabase
+      await supabase
         .from("daily_usage")
         .update({ count: data.count + 1 })
         .eq("id", data.id);
@@ -100,7 +104,7 @@ export async function POST(req: Request) {
         },
       ]);
     }
-      console.log(completion.choices[0].message.content);
+    console.log(completion.choices[0].message.content);
     // Clean Instagram caption
     aiResponse.instagram.caption = aiResponse.instagram.caption
       .replace(/#[\wÀ-ÿ]+/g, "")
