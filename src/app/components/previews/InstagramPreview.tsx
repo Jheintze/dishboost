@@ -1,5 +1,6 @@
 import Icon from "../icons";
 import { capitalizeWords } from "@/app/lib/utils/text";
+import Image from "next/image";
 
 type InstagramPreviewProps = {
   restaurant: string;
@@ -18,7 +19,6 @@ export function InstagramPreview({
   cta,
   hashtags,
 }: InstagramPreviewProps) {
-
   const displayRestaurant = capitalizeWords(restaurant);
 
   return (
@@ -43,7 +43,14 @@ export function InstagramPreview({
 
       {/* Post image */}
       {image && (
-        <img src={image} className="aspect-square w-full object-cover" />
+        <div className="relative aspect-square w-full">
+          <Image
+            src={image}
+            alt={`${displayRestaurant} restaurant promotion`}
+            fill
+            className="object-cover"
+          />
+        </div>
       )}
 
       {/* Actions */}

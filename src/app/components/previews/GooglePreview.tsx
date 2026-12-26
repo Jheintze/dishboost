@@ -1,4 +1,5 @@
 import { capitalizeWords } from "@/app/lib/utils/text";
+import Image from "next/image";
 
 type GooglePreviewProps = {
   restaurant: string;
@@ -28,7 +29,16 @@ export function GooglePreview({
       </div>
 
       {/* Image */}
-      {image && <img src={image} className="h-52 w-full object-cover" />}
+      {image && (
+        <div className="relative aspect-square w-full">
+          <Image
+            src={image}
+            alt={`${displayRestaurant} restaurant promotion`}
+            fill
+            className="object-cover"
+          />
+        </div>
+      )}
 
       {/* Content */}
       <div className="px-4 py-4">

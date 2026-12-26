@@ -1,4 +1,5 @@
 import { capitalizeWords } from "@/app/lib/utils/text";
+import Image from "next/image";
 
 type FacebookPreviewProps = {
   restaurant: string;
@@ -38,7 +39,16 @@ export function FacebookPreview({
       <p className="px-4 pt-2 pb-4 text-sm font-medium text-[#37443c]">{cta}</p>
 
       {/* Image */}
-      {image && <img src={image} className="h-56 w-full object-cover" />}
+      {image && (
+        <div className="relative aspect-square w-full">
+          <Image
+            src={image}
+            alt={`${displayRestaurant} restaurant promotion`}
+            fill
+            className="object-cover"
+          />
+        </div>
+      )}
 
       {/* Reactions */}
       <div className="flex items-center justify-between px-4 py-3 text-xs text-[#59665f]">
